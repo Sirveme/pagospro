@@ -1,0 +1,18 @@
+# PAGOS — dependencias de producción
+fastapi>=0.110
+uvicorn[standard]>=0.27
+sqlalchemy>=2.0
+psycopg2-binary>=2.9          # driver PostgreSQL (Railway)
+jinja2>=3.1
+python-multipart>=0.0.9       # formularios (login, uploads)
+itsdangerous>=2.1             # cookies de sesión firmadas
+argon2-cffi>=23.1             # hashing de passwords (regla 7)
+cryptography>=42.0            # Fernet para credenciales por org (regla 5)
+httpx>=0.27                   # cliente facturalo.pro
+pydantic>=2.6
+pydantic-settings>=2.2        # config desde .env
+
+# --- dev / tests ---
+pytest>=8.0
+pytest-asyncio>=0.23
+respx>=0.21                   # mocks HTTP offline para facturalo_client
