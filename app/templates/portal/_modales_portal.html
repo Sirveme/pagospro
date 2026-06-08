@@ -1,0 +1,74 @@
+<!-- Modales propios del portal (cero alert/confirm/prompt nativos) -->
+
+<!-- Instrucciones de pago (tras registrar la intención) -->
+<div id="modal-instrucciones" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="modal-caja">
+    <h3>Paga S/ <span id="instr-total"></span></h3>
+    <div id="instr-datos" class="instrucciones"></div>
+    <p class="nota">Realiza el pago en tu app y luego comunícalo para validarlo.</p>
+    <div class="modal-pie">
+      <span class="msg" data-msg></span>
+      <span>
+        <button type="button" class="boton--sec boton--tactil" data-cerrar>Después</button>
+        <button type="button" id="btn-comunicar" class="boton boton--tactil">Ya pagué — Comunicar mi pago</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Comunicar pago -->
+<div id="modal-comunicar" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="modal-caja">
+    <h3>Comunicar mi pago</h3>
+    <p class="nota">Indica la hora del voucher. Buscaremos tu pago automáticamente.</p>
+    <div class="hora-fila">
+      <label>Hora<input id="hora-hh" type="number" min="0" max="23" inputmode="numeric" placeholder="HH"></label>
+      <label>Min<input id="hora-mm" type="number" min="0" max="59" inputmode="numeric" placeholder="MM"></label>
+      <button type="button" id="btn-buscar-pago" class="boton boton--tactil">Buscar mi pago</button>
+    </div>
+
+    <div id="candidatos-zona" class="oculto">
+      <h4>¿Cuál es tu pago?</h4>
+      <div id="candidatos-lista"></div>
+    </div>
+
+    <div id="manual-zona" class="oculto">
+      <p class="nota">No pudimos detectar tu pago automáticamente. Un cajero lo
+         validará. Si quieres, deja los últimos dígitos del número de origen.</p>
+      <label>Últimos dígitos (opcional)<input id="origen-digitos" inputmode="numeric"></label>
+    </div>
+
+    <div class="modal-pie">
+      <span class="msg" data-msg></span>
+      <span>
+        <button type="button" class="boton--sec boton--tactil" data-cerrar>Cancelar</button>
+        <button type="button" id="btn-confirmar-pago" class="boton boton--tactil" disabled>Confirmar</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Resultado -->
+<div id="modal-resultado" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="modal-caja">
+    <h3 id="res-titulo"></h3>
+    <div id="res-cuerpo"></div>
+    <div class="modal-pie">
+      <span></span>
+      <button type="button" class="boton boton--tactil" data-cerrar>Entendido</button>
+    </div>
+  </div>
+</div>
+
+<!-- Tarjeta (F2 OpenPay) -->
+<div id="modal-tarjeta" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="modal-caja">
+    <h3>Pago con tarjeta</h3>
+    <p class="nota">Próximamente disponible (F2 — OpenPay). Por ahora usa
+       Yape / Plin / transferencia.</p>
+    <div class="modal-pie">
+      <span></span>
+      <button type="button" class="boton boton--tactil" data-cerrar>Entendido</button>
+    </div>
+  </div>
+</div>

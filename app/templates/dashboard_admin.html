@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}Panel de administración · PAGOS{% endblock %}
+{% block nav %}<a class="salir" href="/logout">Salir</a>{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h1>Panel de administración</h1>
+  <p>Hola, <strong>{{ usuario.nombre }}</strong> ({{ rol }}).</p>
+  <p>{{ vocab.organizacion }}: <strong>{{ organizacion.razon_social }}</strong>
+     — vertical <code>{{ organizacion.tipo_vertical.value }}</code>.</p>
+  <div class="acciones">
+    <a class="boton" href="/admin/configuracion">Configuración</a>
+    <a class="boton boton--sec" href="/caja">Ir a Caja</a>
+  </div>
+</section>
+{% endblock %}

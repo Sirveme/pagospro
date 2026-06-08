@@ -1,0 +1,83 @@
+<!-- Modales propios (cero alert/confirm/prompt nativos) -->
+
+<div id="modal-miembro" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="modal-caja">
+    <h3>Nuevo {{ vocab.miembro|lower }}</h3>
+    <form id="form-miembro" class="grilla">
+      <label>{{ vocab.matricula }}<input name="matricula" required></label>
+      <label>DNI<input name="dni" required></label>
+      <label>Nombres<input name="nombres" required></label>
+      <label>Apellidos<input name="apellidos" required></label>
+      <label>Email<input name="email" type="email"></label>
+      <label>Celular<input name="celular"></label>
+      <label>Condición
+        <select name="condicion">
+          <option value="activo">Activo</option>
+          <option value="vitalicio">Vitalicio</option>
+          <option value="inactivo">Inactivo</option>
+        </select></label>
+      <label>RUC de facturación (opcional)<input name="ruc_facturacion"></label>
+      <div class="grilla-full modal-pie">
+        <span class="msg" data-msg></span>
+        <span>
+          <button type="button" class="boton--sec" data-cerrar>Cancelar</button>
+          <button type="submit">Guardar</button>
+        </span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="modal-concepto" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="modal-caja">
+    <h3>Nuevo concepto</h3>
+    <form id="form-concepto" class="grilla">
+      <label>Nombre<input name="nombre" required></label>
+      <label>Precio (S/)<input name="precio" type="number" min="0" step="0.01" required></label>
+      <label>Afectación IGV
+        <select name="afectacion_igv">
+          <option value="10">10 — Gravado</option>
+          <option value="20" selected>20 — Exonerado</option>
+          <option value="30">30 — Inafecto</option>
+        </select></label>
+      <label>Periodicidad
+        <select name="periodicidad">
+          <option value="mensual">Mensual</option>
+          <option value="anual">Anual</option>
+          <option value="puntual">Puntual</option>
+        </select></label>
+      <label class="check">Acepta pago parcial
+        <input type="checkbox" name="acepta_pago_parcial"></label>
+      <p class="nota grilla-full">
+        Los precios se ingresan <strong>con IGV incluido</strong> cuando la
+        afectación es <strong>Gravado (10)</strong>. La afectación de cada
+        concepto debe ser validada por el contador de la organización.
+      </p>
+      <div class="grilla-full modal-pie">
+        <span class="msg" data-msg></span>
+        <span>
+          <button type="button" class="boton--sec" data-cerrar>Cancelar</button>
+          <button type="submit">Guardar</button>
+        </span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="modal-importar" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="modal-caja modal-ancha">
+    <h3 id="importar-titulo">Importar CSV</h3>
+    <p class="nota">Sube el CSV con las cabeceras de la plantilla. Verás una vista
+       previa y el conteo de errores antes de confirmar (importación todo o nada).</p>
+    <input id="importar-archivo" type="file" accept=".csv">
+    <div id="importar-resumen" class="resumen oculto"></div>
+    <div id="importar-preview" class="preview-scroll"></div>
+    <div class="modal-pie">
+      <span class="msg" data-msg></span>
+      <span>
+        <button type="button" class="boton--sec" data-cerrar>Cerrar</button>
+        <button type="button" id="importar-confirmar" class="boton" disabled>Confirmar importación</button>
+      </span>
+    </div>
+  </div>
+</div>

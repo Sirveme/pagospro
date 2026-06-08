@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Mi portal · PAGOS{% endblock %}
+{% block nav %}<a class="salir" href="/logout">Salir</a>{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h1>Hola, {{ miembro.nombres }}</h1>
+  <p>{{ vocab.organizacion }}: <strong>{{ organizacion.razon_social }}</strong>.</p>
+  <p>{{ vocab.matricula }}: <strong>{{ miembro.matricula }}</strong></p>
+  <hr>
+  <h2>Próximas pantallas (zzClaude-2 / -3)</h2>
+  <ul class="lista-placeholder">
+    <li>Mis deudas pendientes y «A pagar HOY»</li>
+    <li>Pagar con Yape / Plin / transferencia (validación PagoOK)</li>
+    <li>Mis comprobantes (boleta / factura)</li>
+    <li>Mi {{ vocab.habilidad|lower }}</li>
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block titulo %}Mi portal · PAGOS{% endblock %}
+{% block nav %}<a class="salir" href="/logout">Salir</a>{% endblock %}
+{% block contenido %}
+<div class="portal">
+  <h1 id="saludo">Deudas pendientes</h1>
+  <p id="habilidad" class="habilidad"></p>
+
+  <section class="tarjeta">
+    <table class="tabla tabla--portal">
+      <thead><tr>
+        <th>Concepto</th><th>Año</th><th>Mes</th><th>Saldo</th><th>A pagar hoy</th>
+      </tr></thead>
+      <tbody id="deudas-tbody"><tr><td colspan="5">Cargando…</td></tr></tbody>
+    </table>
+    <div class="total-dia">TOTAL A PAGAR HOY: S/ <span id="total-hoy">0.00</span></div>
+    <div class="metodo-fila">
+      <label>Método
+        <select id="metodo">
+          <option value="yape">Yape</option>
+          <option value="plin">Plin</option>
+          <option value="transferencia">Transferencia</option>
+        </select>
+      </label>
+    </div>
+    <div class="acciones-portal">
+      <button id="btn-pagar" class="boton boton--tactil">Yape / Plin / Otros</button>
+      <button id="btn-tarjeta" class="boton boton--sec boton--tactil">Tarjeta</button>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Mis pagos</h2>
+    <table class="tabla tabla--portal">
+      <thead><tr><th>Fecha</th><th>Monto</th><th>Estado</th><th>Comprobante</th></tr></thead>
+      <tbody id="pagos-tbody"><tr><td colspan="4">Cargando…</td></tr></tbody>
+    </table>
+  </section>
+</div>
+
+{% include "portal/_modales_portal.html" %}
+<script src="/static/ui.js"></script>
+<script src="/static/portal.js"></script>
+{% endblock %}

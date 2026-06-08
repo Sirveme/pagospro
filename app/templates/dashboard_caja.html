@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Caja · PAGOS{% endblock %}
+{% block nav %}<a class="salir" href="/logout">Salir</a>{% endblock %}
+{% block contenido %}
+<section class="tarjeta">
+  <h1>Caja</h1>
+  <p>Hola, <strong>{{ usuario.nombre }}</strong> ({{ rol }}).</p>
+  <p>{{ vocab.organizacion }}: <strong>{{ organizacion.razon_social }}</strong>.</p>
+  <hr>
+  <h2>Próximas pantallas (zzClaude-2 / -3)</h2>
+  <ul class="lista-placeholder">
+    <li>Cobrar en ventanilla (buscar {{ vocab.miembro|lower }} &rarr; deudas &rarr; cobrar)</li>
+    <li>Validar pagos (cola POR_VALIDAR del portal)</li>
+    <li>Emitir constancias</li>
+    <li>Cierre de caja / arqueo</li>
+  </ul>
+</section>
+{% endblock %}

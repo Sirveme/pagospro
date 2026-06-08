@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block titulo %}Ingreso de personal · PAGOS{% endblock %}
+{% block contenido %}
+<section class="tarjeta tarjeta--centro">
+  <h1>Ingreso de personal</h1>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/login" class="formulario">
+    <label>Usuario
+      <input type="text" name="usuario" autocomplete="username" required autofocus>
+    </label>
+    <label>Clave
+      <input type="password" name="clave" autocomplete="current-password" required>
+    </label>
+    <button type="submit">Ingresar</button>
+  </form>
+  <p class="enlace"><a href="/portal/login">Soy miembro &rarr; ingresar al portal</a></p>
+</section>
+{% endblock %}

@@ -1,0 +1,60 @@
+<!-- Modales propios de caja (cero alert/confirm/prompt nativos) -->
+
+<!-- Cobrar: deudas del miembro + a pagar hoy + método -->
+<div id="modal-cobrar" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="modal-caja modal-ancha">
+    <h3>Cobrar — <span id="cobrar-nombre"></span></h3>
+    <table class="tabla">
+      <thead><tr><th>Concepto</th><th>Periodo</th><th>Saldo S/</th><th>A pagar hoy S/</th></tr></thead>
+      <tbody id="cobrar-tbody"></tbody>
+    </table>
+    <div class="grilla">
+      <label>Método de pago
+        <select id="cobrar-metodo">
+          <option value="efectivo">Efectivo</option>
+          <option value="yape">Yape</option>
+          <option value="plin">Plin</option>
+          <option value="transferencia">Transferencia</option>
+          <option value="tarjeta_presencial">Tarjeta presencial</option>
+        </select></label>
+      <label>Código de operación (opcional)
+        <input id="cobrar-operacion"></label>
+      <div class="total-dia">Total a cobrar: S/ <span id="cobrar-total">0.00</span></div>
+    </div>
+    <div class="modal-pie">
+      <span class="msg" data-msg></span>
+      <span>
+        <button type="button" class="boton--sec" data-cerrar>Cancelar</button>
+        <button type="button" id="cobrar-confirmar" class="boton">Confirmar cobro</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Rechazo: motivo obligatorio -->
+<div id="modal-rechazo" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="modal-caja">
+    <h3>Rechazar pago</h3>
+    <label>Motivo (obligatorio)
+      <textarea id="rechazo-motivo" rows="3"></textarea></label>
+    <div class="modal-pie">
+      <span class="msg" data-msg></span>
+      <span>
+        <button type="button" class="boton--sec" data-cerrar>Cancelar</button>
+        <button type="button" id="rechazo-confirmar" class="boton boton--peligro">Rechazar</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<!-- Detalle de pago -->
+<div id="modal-detalle" class="modal oculto" role="dialog" aria-modal="true">
+  <div class="modal-caja modal-ancha">
+    <h3>Detalle del pago</h3>
+    <div id="detalle-cuerpo"></div>
+    <div class="modal-pie">
+      <span></span>
+      <button type="button" class="boton--sec" data-cerrar>Cerrar</button>
+    </div>
+  </div>
+</div>

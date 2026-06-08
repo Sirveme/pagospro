@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block titulo %}Caja · PAGOS{% endblock %}
+{% block nav %}
+  {% if usuario.rol.value == "admin" %}<a class="salir" href="/admin">Admin</a>{% endif %}
+  <a class="salir" href="/logout">Salir</a>
+{% endblock %}
+{% block contenido %}
+<h1>Control y consultas de pagos diarios</h1>
+
+<nav class="tabs" role="tablist">
+  <button class="tab activa" data-panel="panel-tablero">Tablero del día</button>
+  <button class="tab" data-panel="panel-registrar">Registrar pago</button>
+  <button class="tab" data-panel="panel-validar">Validar pagos</button>
+  <button class="tab" data-panel="panel-consultar">Consultar pagos</button>
+  <button class="tab" data-panel="panel-constancias">Constancias</button>
+</nav>
+
+<!-- 3a. Tablero -->
+<section id="panel-tablero" class="panel">
+  <div class="barra-tabla">
+    <h2>Tablero del día</h2>
+    <button id="tablero-refrescar" class="boton boton--sec">Refrescar</button>
+  </div>
+  <div class="tarjetas">
+    <div class="kpi"><span class="kpi-num" id="kpi-pagado-monto">—</span><span class="kpi-lbl">Pagado S/</span></div>
+    <div class="kpi"><span class="kpi-num" id="kpi-pagado-cant">—</span><span class="kpi-lbl">Pagado N°</span></div>
+  </div>
+  <h3>Por método</h3>
+  <div class="tarjetas" id="kpi-metodos"></div>
+  <h3>Estado de los pagos</h3>
+  <div class="tarjetas">
+    <div class="kpi kpi--ok"><span class="kpi-num" id="kpi-val-cant">—</span><span class="kpi-lbl">Validados (S/ <span id="kpi-val-monto">—</span>)</span></div>
+    <div class="kpi kpi--warn"><span class="kpi-num" id="kpi-pv-cant">—</span><span class="kpi-lbl">Por validar (S/ <span id="kpi-pv-monto">—</span>)</span></div>
+  </div>
+</section>
+
+<!-- 3b. Registrar pago -->
+<section id="panel-registrar" class="panel oculto">
+  <h2>Registrar pago presencial</h2>
+  <div class="barra-acciones">
+    <input id="reg-buscar" type="search" placeholder="Buscar {{ vocab.miembro|lower }} (DNI o {{ vocab.matricula|lower }})">
+    <button id="reg-buscar-btn" class="boton">Buscar</button>
+  </div>
+  <table class="tabla">
+    <thead><tr><th>{{ vocab.matricula }}</th><th>{{ vocab.miembro }}</th><th>Deudas</th><th>Saldo S/</th><th></th></tr></thead>
+    <tbody id="reg-tbody"><tr><td colspan="5">Busca un {{ vocab.miembro|lower }} para empezar.</td></tr></tbody>
+  </table>
+</section>
+
+<!-- 3c. Validar -->
+<section id="panel-validar" class="panel oculto">
+  <div class="barra-tabla">
+    <h2>Validar pagos (cola por validar)</h2>
+    <button id="validar-refrescar" class="boton boton--sec">Refrescar</button>
+  </div>
+  <table class="tabla">
+    <thead><tr><th>{{ vocab.miembro }}</th><th>Monto S/</th><th>Método</th><th>Evidencia</th><th>Acciones</th></tr></thead>
+    <tbody id="validar-tbody"><tr><td colspan="5">Cargando…</td></tr></tbody>
+  </table>
+</section>
+
+<!-- 3d. Consultar -->
+<section id="panel-consultar" class="panel oculto">
+  <h2>Consultar pagos</h2>
+  <div class="barra-acciones">
+    <input id="con-desde" type="date" title="Desde">
+    <input id="con-hasta" type="date" title="Hasta">
+    <input id="con-q" type="search" placeholder="{{ vocab.miembro }} / DNI">
+    <select id="con-estado">
+      <option value="">Estado: todos</option>
+      <option value="POR_VALIDAR">Por validar</option>
+      <option value="VALIDADO">Validado</option>
+      <option value="COMPROBANTE_EMITIDO">Comprobante emitido</option>
+      <option value="RECHAZADO">Rechazado</option>
+      <option value="ANULADO">Anulado</option>
+    </select>
+    <select id="con-metodo">
+      <option value="">Método: todos</option>
+      <option value="efectivo">Efectivo</option>
+      <option value="yape">Yape</option>
+      <option value="plin">Plin</option>
+      <option value="transferencia">Transferencia</option>
+      <option value="tarjeta_presencial">Tarjeta presencial</option>
+    </select>
+    <button id="con-buscar-btn" class="boton">Buscar</button>
+  </div>
+  <table class="tabla">
+    <thead><tr><th>Fecha</th><th>{{ vocab.miembro }}</th><th>Monto S/</th><th>Método</th><th>Estado</th><th></th></tr></thead>
+    <tbody id="con-tbody"><tr><td colspan="6">Usa los filtros y pulsa Buscar.</td></tr></tbody>
+  </table>
+</section>
+
+<!-- 3e. Constancias -->
+<section id="panel-constancias" class="panel oculto tarjeta">
+  <h2>Emitir constancias</h2>
+  <p class="nota">Módulo previsto para la <strong>Fase 2</strong>. Próximamente.</p>
+</section>
+
+{% include "_modales_caja.html" %}
+<script src="/static/ui.js"></script>
+<script src="/static/caja.js"></script>
+{% endblock %}

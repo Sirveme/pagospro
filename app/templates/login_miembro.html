@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Portal del miembro · PAGOS{% endblock %}
+{% block contenido %}
+<section class="tarjeta tarjeta--centro">
+  <h1>Portal del miembro</h1>
+  {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+  <form method="post" action="/portal/login" class="formulario">
+    <label>DNI o matrícula
+      <input type="text" name="identificador" required autofocus>
+    </label>
+    <label>Clave
+      <input type="password" name="clave" autocomplete="current-password" required>
+    </label>
+    <button type="submit">Ingresar</button>
+  </form>
+  <p class="enlace"><a href="/portal/recuperar">Olvidé mi clave</a></p>
+  <p class="enlace"><a href="/login">Soy personal del staff</a></p>
+</section>
+{% endblock %}

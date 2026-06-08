@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block titulo %}Configuración · PAGOS{% endblock %}
+{% block nav %}
+  <a class="salir" href="/caja">Caja</a>
+  <a class="salir" href="/logout">Salir</a>
+{% endblock %}
+{% block contenido %}
+<h1>Configuración — {{ organizacion.razon_social }}</h1>
+
+<nav class="tabs" role="tablist">
+  <button class="tab activa" data-panel="panel-cobranza">Cobranzas / Habilidad / Fracc.</button>
+  <button class="tab" data-panel="panel-directorio">{{ vocab.directorio }}</button>
+  <button class="tab" data-panel="panel-conceptos">Productos &amp; Servicios</button>
+  <button class="tab" data-panel="panel-cobro">Datos de cobro</button>
+</nav>
+
+<!-- 1a. Cobranza -->
+<section id="panel-cobranza" class="panel tarjeta">
+  <h2>Cobranzas, habilidad y fraccionamiento</h2>
+  <p class="nota">El backend valida y calcula; estos parámetros son la única
+     fuente de verdad para toda la operación.</p>
+  <form id="form-cobranza" class="grilla">
+    <label>Fecha límite (día del mes)
+      <input type="number" name="fecha_limite_dia" min="1" max="28" required></label>
+    <label>Vitalicio (años)
+      <input type="number" name="vitalicio_anios" min="1" max="100" required></label>
+    <label>Habilidad al pagar ordinaria (meses)
+      <input type="number" name="habilidad_meses_ordinaria" min="0" max="60" required></label>
+    <label>Habilidad al pagar fraccionamiento (meses)
+      <input type="number" name="habilidad_meses_fraccionamiento" min="0" max="60" required></label>
+    <label>Fraccionamiento — % inicial
+      <input type="number" name="fracc_inicial_pct" min="0" max="100" step="0.01" required></label>
+    <label>Fraccionamiento — cuota mínima (S/)
+      <input type="number" name="fracc_cuota_minima" min="0" step="0.01" required></label>
+    <label>Fraccionamiento — plazo máximo (meses)
+      <input type="number" name="fracc_plazo_max_meses" min="1" max="120" required></label>
+    <label class="check">Permite pago parcial
+      <input type="checkbox" name="permite_pago_parcial"></label>
+    <div class="grilla-full">
+      <button type="submit">Guardar configuración</button>
+      <span id="cobranza-msg" class="msg"></span>
+    </div>
+  </form>
+</section>
+
+<!-- 1b. Directorio -->
+<section id="panel-directorio" class="panel tarjeta oculto">
+  <div class="barra-tabla">
+    <h2>{{ vocab.directorio }}</h2>
+    <div class="barra-acciones">
+      <input id="dir-buscar" type="search" placeholder="Buscar por DNI o {{ vocab.matricula|lower }}">
+      <button id="dir-nuevo" class="boton">Nuevo</button>
+      <button id="dir-importar" class="boton boton--sec">Importar</button>
+      <a class="boton boton--sec" href="/api/config/miembros/plantilla.csv">Plantilla CSV</a>
+    </div>
+  </div>
+  <table class="tabla">
+    <thead><tr>
+      <th>{{ vocab.matricula }}</th><th>DNI</th><th>{{ vocab.miembro }}</th>
+      <th>Email</th><th>Condición</th><th>RUC fact.</th>
+    </tr></thead>
+    <tbody id="dir-tbody"><tr><td colspan="6">Cargando…</td></tr></tbody>
+  </table>
+</section>
+
+<!-- 1c. Conceptos -->
+<section id="panel-conceptos" class="panel tarjeta oculto">
+  <div class="barra-tabla">
+    <h2>Productos &amp; Servicios</h2>
+    <div class="barra-acciones">
+      <input id="con-buscar" type="search" placeholder="Buscar concepto">
+      <button id="con-nuevo" class="boton">Nuevo</button>
+      <button id="con-importar" class="boton boton--sec">Importar</button>
+      <a class="boton boton--sec" href="/api/config/conceptos/plantilla.csv">Plantilla CSV</a>
+    </div>
+  </div>
+  <table class="tabla">
+    <thead><tr>
+      <th>Nombre</th><th>Precio</th><th>Afect. IGV</th>
+      <th>Periodicidad</th><th>Parcial</th>
+    </tr></thead>
+    <tbody id="con-tbody"><tr><td colspan="5">Cargando…</td></tr></tbody>
+  </table>
+</section>
+
+<!-- 1d. Datos de cobro / PagoOK -->
+<section id="panel-cobro" class="panel tarjeta oculto">
+  <h2>Datos de cobro y conciliación (PagoOK)</h2>
+  <p class="nota">Estos datos se muestran al miembro como instrucciones de pago.
+     Las credenciales PagoOK se guardan cifradas; el portal funciona sin PagoOK
+     (los pagos quedan en la cola de validación de caja).</p>
+  <form id="form-cobro" class="grilla">
+    <label>Número Yape<input name="yape"></label>
+    <label>Número Plin<input name="plin"></label>
+    <label>Titular<input name="titular"></label>
+    <label>Banco<input name="banco"></label>
+    <label>Cuenta<input name="cuenta"></label>
+    <label>CCI<input name="cci"></label>
+    <label>URL del QR (opcional)<input name="qr_url"></label>
+    <label>Ventana de conciliación (min)<input name="ventana_minutos" type="number" min="1" max="120"></label>
+    <label>PagoOK — Base URL<input name="pagook_base_url" placeholder="https://..."></label>
+    <label>PagoOK — API Key (se guarda cifrada)
+      <input name="pagook_api_key" type="password" placeholder="(dejar vacío para conservar)"></label>
+    <div class="grilla-full">
+      <button type="submit">Guardar datos de cobro</button>
+      <span id="cobro-estado" class="msg"></span>
+      <span id="cobro-msg" class="msg"></span>
+    </div>
+  </form>
+</section>
+
+{% include "_modales_config.html" %}
+<script src="/static/ui.js"></script>
+<script src="/static/config.js"></script>
+{% endblock %}
